@@ -1,6 +1,6 @@
 repository:
   name: docker-llm-evaluation
-  description: "⚖️ LLM Evaluation: Moving from "Vibes" to Verified Performance"
+  description: '⚖️ LLM Evaluation: Moving from "Vibes" to Verified Performance'
   homepage: https://github.com/daemon-labs-io/docker-llm-evaluation
   topics: daemon-labs, daemon-labs-io, docker-llm-evaluation
   private: true
