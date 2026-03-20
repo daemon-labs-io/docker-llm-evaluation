@@ -323,7 +323,7 @@ docker compose run --rm promptfoo eval --no-cache
 > [!IMPORTANT]
 > Let's take a break.
 
---
+---
 
 ## 4. Metrics That Matter — Answer Relevancy (15–20 min)
 
