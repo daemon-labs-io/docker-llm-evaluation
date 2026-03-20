@@ -1,8 +1,8 @@
 repository:
-  name: workshop-template
-  description: Workshop template
-  homepage: https://github.com/daemon-labs-io/workshop-template
-  topics: daemon-labs, daemon-labs-io, workshop-template
+  name: docker-llm-evaluation
+  description: '⚖️ LLM Evaluation: Moving from "Vibes" to Verified Performance'
+  homepage: https://github.com/daemon-labs-io/docker-llm-evaluation
+  topics: daemon-labs, daemon-labs-io, docker-llm-evaluation
   private: true
   has_issues: true
   has_projects: false
