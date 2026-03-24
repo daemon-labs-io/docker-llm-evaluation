@@ -94,8 +94,6 @@ docker tag registry.labs.dae.mn/promptfoo:latest ghcr.io/promptfoo/promptfoo:lat
 
 #### Download models
 
-The facilitator will provide the local network address for the model files:
-
 ```shell
 docker run --rm -v $(pwd)/data/models:/data/models curlimages/curl -o /data/models/tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf https://files.labs.dae.mn/tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf
 ```
@@ -105,8 +103,6 @@ docker run --rm -v $(pwd)/data/models:/data/models curlimages/curl -o /data/mode
 ```
 
 #### Download sample documents
-
-The facilitator will provide the local network address for the sample documents:
 
 ```shell
 docker run --rm -v $(pwd)/data/sample-docs:/data/sample-docs curlimages/curl -o /data/sample-docs/01-welcome.md https://files.labs.dae.mn/01-welcome.md
