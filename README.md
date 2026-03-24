@@ -32,7 +32,7 @@ code ./docker-llm-evaluation
 ### In-person workshop prerequisites
 
 > [!IMPORTANT]  
-> **Not at an in-person workshop? [Skip this section]().**
+> **Not at an in-person workshop? [Skip this section](#1-setup--start-services).**
 
 #### Pull Docker images from local mirror
 
@@ -104,50 +104,87 @@ docker run --rm -v $(pwd)/data/models:/data/models curlimages/curl -o /data/mode
 The `workshop/` directory contains the Docker Compose file, Modelfiles, and Python scripts from the previous workshop:
 
 ```shell
-cd workshop
+cd ./workshop
 ```
-
-> **Note:** The `promptfoo` and `python` services use Docker profiles so they only run on demand — they won't start with `docker compose up`.
 
 ### Install dependencies and start services
 
 Install Python dependencies:
 
-```bash
+```shell
 docker compose run --rm python pip install -r src/requirements.txt
 ```
 
-Start all services:
+Start the Docker services:
 
-```bash
-docker compose up -d
+```shell
+docker compose up
+```
+
+> [!NOTE]  
+> The `python` services use Docker profiles so they only run on demand — they won't start with `docker compose up`.
+
+Verify all services are running:
+
+```shell
 docker compose ps
 ```
 
+> [!TIP]  
+> In Visual Studio Code, you can open a new terminal via Terminal → Split Terminal or the + button to run this command while docker compose up runs in the current terminal.
+
 Import models from local files:
 
-```bash
+```shell
 docker compose exec ollama ollama create tinyllama -f /root/workshop/Modelfile.tinyllama
+```
+
+```shell
 docker compose exec ollama ollama create nomic-embed-text -f /root/workshop/Modelfile.nomic-embed-text
 ```
 
 Ingest documents and generate embeddings:
 
-```bash
+```shell
 docker compose run --rm python python src/ingest.py
+```
+
+You should see:
+
+```text
+Loading documents...
+Loaded 3 documents
+Chunking documents...
+Created X chunks
+```
+
+```shell
 docker compose run --rm python python src/embed.py
+```
+
+You should see:
+
+```text
+Loading documents...
+Chunking documents...
+Created X chunks
+Generating embeddings...
+Stored X embeddings in ChromaDB
+Done!
 ```
 
 ### Verify everything is working
 
-```bash
+```shell
 docker run --rm --network host curlimages/curl \
   -s -X POST http://localhost:8888/api/generate \
   -H "Content-Type: application/json" \
   -d '{"model": "tinyllama:latest", "prompt": "What are the hardware requirements?", "stream": false}'
 ```
 
-> **Tip:** You should get a JSON response with a `"response"` field and a `Sources:` citation. If not, check `docker compose logs rag-bridge`.
+> [!TIP]  
+> You should get a JSON response with a `"response"` field and a `Sources:` citation.  
+> If not, check `docker compose logs rag-bridge`.
 
 ---
 
@@ -204,13 +241,13 @@ tests:
 
 ### Run your first eval
 
-```bash
+```shell
 docker compose run --rm promptfoo eval
 ```
 
 View the interactive report:
 
-```bash
+```shell
 docker compose run --rm -p 15500:15500 promptfoo view
 ```
 
@@ -260,7 +297,7 @@ tests:
 
 ### Run the eval
 
-```bash
+```shell
 docker compose run --rm promptfoo eval --no-cache
 ```
 
@@ -313,7 +350,7 @@ tests:
 
 ### Run and compare
 
-```bash
+```shell
 docker compose run --rm promptfoo eval --no-cache
 docker compose run --rm -p 15500:15500 promptfoo view
 ```
@@ -375,7 +412,7 @@ tests:
 
 ### Run the comparison
 
-```bash
+```shell
 docker compose run --rm promptfoo eval --no-cache
 docker compose run --rm -p 15500:15500 promptfoo view
 ```
@@ -392,7 +429,7 @@ docker compose run --rm -p 15500:15500 promptfoo view
 
 Export your current results so future runs can be compared against them:
 
-```bash
+```shell
 docker compose run --rm promptfoo eval --no-cache --output results-baseline.json
 ```
 
@@ -409,19 +446,19 @@ docker compose run --rm promptfoo eval --no-cache --output results-baseline.json
 
 Stop all running containers and remove volumes:
 
-```bash
+```shell
 docker compose down -v
 ```
 
 Verify everything is stopped:
 
-```bash
+```shell
 docker compose ps -a
 ```
 
 Remove images used by the project:
 
-```bash
+```shell
 docker compose down --rmi all
 ```
 
