@@ -10,43 +10,84 @@
 
 Before beginning this workshop, please ensure your environment is correctly set up by following the instructions in our prerequisites documentation:
 
-➡️ Prerequisites guide
+➡️ **[Prerequisites guide](https://github.com/daemon-labs-io/prerequisites)**
 
-**You will need:**
-- Docker Desktop installed and running
-- VS Code installed
-- Laptop with 8GB+ RAM (16GB recommended)
-- 10GB free disk space
-- No API keys required
-- No Node.js, Python, or other runtimes needed — everything runs inside Docker
+### Create project folder
 
----
+Create a new folder for your project:
 
-## 1. Setup & Start Services (15–20 min)
-
-**Goal:** Get the full local AI stack running — Ollama, Open WebUI, ChromaDB, and a RAG bridge — ready to evaluate.
-
-### Create your project folder
-
-```bash
-mkdir ./llm-eval-workshop
-cd ./llm-eval-workshop
-code .
+```shell
+mkdir ./docker-llm-evaluation
 ```
 
-> **Note:** If the `code` command doesn't work, open VS Code manually → `Cmd+Shift+P` → type *"Install 'code' command in PATH"* → press Enter.
+> [!NOTE]
+> You can either create this via a terminal window or your file explorer.
 
-### In-person workshop only — pull images from local mirror
+### Open the new folder in your code editor
 
-> ⚠️ Expand this section only if you are attending in person.
+```shell
+code ./docker-llm-evaluation
+```
 
-```bash
+> [!NOTE]
+> If this command doesn't work, open Visual Studio Code → Cmd+Shift+P → type "Install 'code' command in PATH" → press Enter.
+
+<!--  -->
+
+> [!TIP]
+> If you are using Visual Studio Code, we can now do everything from within the code editor.  
+> You can open the terminal pane via Terminal -> New Terminal.
+
+### In-person workshop prerequisites
+
+> [!CAUTION]  
+> **This only applies when attending a workshop in person.**
+
+<details>
+<summary>⚠️ If you are in an in-person workshop, expand this section.</summary>
+
+#### Pull Docker images from local mirror
+
+Pull the required images:
+
+```shell
+docker pull registry.labs.dae.mn/curl:latest
+```
+
+<!--  -->
+
+```shell
 docker pull registry.labs.dae.mn/ollama:latest
-docker pull registry.labs.dae.mn/open-webui:main
-docker pull registry.labs.dae.mn/chroma:latest
-docker pull registry.labs.dae.mn/python:3.11-slim
-docker pull registry.labs.dae.mn/promptfoo:latest
+```
 
+<!--  -->
+
+```shell
+docker pull registry.labs.dae.mn/open-webui:main
+```
+
+<!--  -->
+
+```shell
+docker pull registry.labs.dae.mn/chroma:latest
+```
+
+<!--  -->
+
+```shell
+docker pull registry.labs.dae.mn/python:3.11-slim
+```
+
+<!--  -->
+
+```shell
+docker pull registry.labs.dae.mn/promptfoo:latest
+```
+
+Retag to standard names for use in docker-compose:
+
+```shell
+docker tag registry.labs.dae.mn/curl:latest curlimages/curl:latest
 docker tag registry.labs.dae.mn/ollama:latest ollama/ollama:latest
 docker tag registry.labs.dae.mn/open-webui:main ghcr.io/open-webui/open-webui:main
 docker tag registry.labs.dae.mn/chroma:latest chromadb/chroma:latest
@@ -54,32 +95,43 @@ docker tag registry.labs.dae.mn/python:3.11-slim python:3.11-slim
 docker tag registry.labs.dae.mn/promptfoo:latest ghcr.io/promptfoo/promptfoo:latest
 ```
 
-### Download models
+> This approach works with Docker Desktop, Rancher Desktop, Podman, and other Docker runtimes.
 
-The facilitator will provide the local network address:
+#### Download models
 
-```bash
-docker run --rm -v $(pwd)/data/models:/data/models curlimages/curl \
-  -o /data/models/tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf \
-  https://files.labs.dae.mn/tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf
+The facilitator will provide the local network address for the model files:
 
-docker run --rm -v $(pwd)/data/models:/data/models curlimages/curl \
-  -o /data/models/nomic-embed-text-v1.5.Q4_K_M.gguf \
-  https://files.labs.dae.mn/nomic-embed-text-v1.5.Q4_K_M.gguf
+```shell
+docker run --rm -v $(pwd)/data/models:/data/models curlimages/curl -o /data/models/tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf https://files.labs.dae.mn/tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf
 ```
 
-### Download sample documents
-
-```bash
-docker run --rm -v $(pwd)/data/sample-docs:/data/sample-docs curlimages/curl \
-  -o /data/sample-docs/01-welcome.md https://files.labs.dae.mn/01-welcome.md
-
-docker run --rm -v $(pwd)/data/sample-docs:/data/sample-docs curlimages/curl \
-  -o /data/sample-docs/02-security-policy.md https://files.labs.dae.mn/02-security-policy.md
-
-docker run --rm -v $(pwd)/data/sample-docs:/data/sample-docs curlimages/curl \
-  -o /data/sample-docs/03-faq.md https://files.labs.dae.mn/03-faq.md
+```shell
+docker run --rm -v $(pwd)/data/models:/data/models curlimages/curl -o /data/models/nomic-embed-text-v1.5.Q4_K_M.gguf https://files.labs.dae.mn/nomic-embed-text-v1.5.Q4_K_M.gguf
 ```
+
+#### Download sample documents
+
+The facilitator will provide the local network address for the sample documents:
+
+```shell
+docker run --rm -v $(pwd)/data/sample-docs:/data/sample-docs curlimages/curl -o /data/sample-docs/01-welcome.md https://files.labs.dae.mn/01-welcome.md
+```
+
+```shell
+docker run --rm -v $(pwd)/data/sample-docs:/data/sample-docs curlimages/curl -o /data/sample-docs/02-security-policy.md https://files.labs.dae.mn/02-security-policy.md
+```
+
+```shell
+docker run --rm -v $(pwd)/data/sample-docs:/data/sample-docs curlimages/curl -o /data/sample-docs/03-faq.md https://files.labs.dae.mn/03-faq.md
+```
+
+</details>
+
+---
+
+## 1. Setup & Start Services (15–20 min)
+
+**Goal:** Get the full local AI stack running — Ollama, Open WebUI, ChromaDB, and a RAG bridge — ready to evaluate.
 
 ### Create `docker-compose.yaml`
 
