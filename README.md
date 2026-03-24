@@ -1,9 +1,5 @@
 # ⚖️ LLM Evaluation: Moving from "Vibes" to Verified Performance
 
-> **Total duration:** 90–120 minutes (6 sections × ~15–20 min each)
-> **Format:** Hands-on coding session (starts 6:15 PM, after networking & pizza from 5:30)
-> **No prior workshops required** — everything is built from scratch in Section 1.
-
 ---
 
 ## 🛑 Prerequisites
@@ -12,18 +8,13 @@ Before beginning this workshop, please ensure your environment is correctly set 
 
 ➡️ **[Prerequisites guide](https://github.com/daemon-labs-io/prerequisites)**
 
-### Create project folder
-
-Create a new folder for your project:
+### Clone this repository
 
 ```shell
-mkdir ./docker-llm-evaluation
+git clone https://github.com/daemon-labs-io/docker-llm-evaluation.git
 ```
 
-> [!NOTE]
-> You can either create this via a terminal window or your file explorer.
-
-### Open the new folder in your code editor
+### Open the folder in your code editor
 
 ```shell
 code ./docker-llm-evaluation
@@ -45,7 +36,7 @@ code ./docker-llm-evaluation
 
 #### Pull Docker images from local mirror
 
-Pull the required images:
+Pull the images:
 
 ```shell
 docker pull registry.labs.dae.mn/curl:latest
@@ -81,7 +72,7 @@ docker pull registry.labs.dae.mn/python:3.11-slim
 docker pull registry.labs.dae.mn/promptfoo:latest
 ```
 
-Retag to standard names for use in docker-compose:
+Retag to original names for use in docker-compose:
 
 ```shell
 docker tag registry.labs.dae.mn/curl:latest curlimages/curl:latest
@@ -102,109 +93,23 @@ docker run --rm -v $(pwd)/data/models:/data/models curlimages/curl -o /data/mode
 docker run --rm -v $(pwd)/data/models:/data/models curlimages/curl -o /data/models/nomic-embed-text-v1.5.Q4_K_M.gguf https://files.labs.dae.mn/nomic-embed-text-v1.5.Q4_K_M.gguf
 ```
 
-#### Download sample documents
-
-```shell
-docker run --rm -v $(pwd)/data/sample-docs:/data/sample-docs curlimages/curl -o /data/sample-docs/01-welcome.md https://files.labs.dae.mn/01-welcome.md
-```
-
-```shell
-docker run --rm -v $(pwd)/data/sample-docs:/data/sample-docs curlimages/curl -o /data/sample-docs/02-security-policy.md https://files.labs.dae.mn/02-security-policy.md
-```
-
-```shell
-docker run --rm -v $(pwd)/data/sample-docs:/data/sample-docs curlimages/curl -o /data/sample-docs/03-faq.md https://files.labs.dae.mn/03-faq.md
-```
-
 ---
 
-## 1. Setup & Start Services (15–20 min)
+## 1. Setup & start services
 
-**Goal:** Get the full local AI stack running — Ollama, Open WebUI, ChromaDB, and a RAG bridge — ready to evaluate.
+**Goal:** Start the services from the previous workshop — ready to evaluate.
 
-### Create `docker-compose.yaml`
+### Navigate to the workshop directory
 
-```yaml
-services:
-  ollama:
-    image: ollama/ollama:latest
-    healthcheck:
-      test: ["CMD-SHELL", "/usr/bin/ollama list > /dev/null 2>&1 || exit 1"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-      start_period: 10s
-    ports:
-      - 11434:11434
-    volumes:
-      - ollama_data:/root/.ollama
-      - .:/root/workshop
+The `workshop/` directory contains the Docker Compose file, Modelfiles, and Python scripts from the previous workshop:
 
-  open-webui:
-    image: ghcr.io/open-webui/open-webui:main
-    depends_on:
-      ollama:
-        condition: service_healthy
-    ports:
-      - 8080:8080
-    environment:
-      OLLAMA_BASE_URL: http://rag-bridge:8888
-    volumes:
-      - open_webui_data:/app/backend/data
-
-  chromadb:
-    image: chromadb/chroma:latest
-    ports:
-      - 8000:8000
-    volumes:
-      - chroma_data:/chroma/chroma
-    environment:
-      IS_PERSISTENT: "true"
-      ANONYMIZED_TELEMETRY: "false"
-
-  rag-bridge:
-    image: python:3.11-slim
-    ports:
-      - 8888:8888
-    depends_on:
-      - ollama
-      - chromadb
-    volumes:
-      - .:/app
-      - python_packages:/usr/local/lib/python3.11/site-packages
-    working_dir: /app
-    command: python src/rag_bridge.py
-
-  python:
-    image: python:3.11-slim
-    profiles:
-      - python
-    volumes:
-      - .:/app
-      - python_packages:/usr/local/lib/python3.11/site-packages
-    working_dir: /app
-
-  promptfoo:
-    image: ghcr.io/promptfoo/promptfoo:latest
-    profiles:
-      - promptfoo
-    volumes:
-      - .:/app
-    working_dir: /app
-    network_mode: host
-
-volumes:
-  ollama_data:
-  open_webui_data:
-  chroma_data:
-  python_packages:
+```shell
+cd workshop
 ```
 
 > **Note:** The `promptfoo` and `python` services use Docker profiles so they only run on demand — they won't start with `docker compose up`.
 
-### Create source files and start services
-
-Create `src/config.py`, `src/ingest.py`, `src/embed.py`, and `src/rag_bridge.py` — the facilitator will provide these, or they can be copied from the workshop repo.
+### Install dependencies and start services
 
 Install Python dependencies:
 
