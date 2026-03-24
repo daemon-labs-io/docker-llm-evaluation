@@ -190,7 +190,7 @@ docker run --rm --network host curlimages/curl \
 
 ---
 
-## 2. Your First Test Suite with Promptfoo (15–20 min)
+## 2. Your First Test Suite with Promptfoo
 
 **Goal:** Write your first automated assertions against a local model — replacing manual copy-paste testing with a repeatable, scriptable suite.
 
@@ -259,7 +259,7 @@ Then open [http://localhost:15500](http://localhost:15500) in your browser.
 
 ---
 
-## 3. Metrics That Matter — Faithfulness (15–20 min)
+## 3. Metrics That Matter — Faithfulness
 
 **Goal:** Implement a Faithfulness score to automatically detect when your RAG system is making things up.
 
@@ -312,7 +312,7 @@ docker compose run --rm promptfoo eval --no-cache
 
 ---
 
-## 4. Metrics That Matter — Answer Relevancy (15–20 min)
+## 4. Metrics That Matter — Answer Relevancy
 
 **Goal:** Implement an Answer Relevancy score to catch responses that don't actually address what was asked.
 
@@ -363,7 +363,7 @@ docker compose run --rm -p 15500:15500 promptfoo view
 
 ---
 
-## 5. Performance Benchmarking (15–20 min)
+## 5. Performance Benchmarking
 
 **Goal:** Run a side-by-side comparison of latency and accuracy between two model architectures — with hard data, not gut feeling.
 
@@ -423,7 +423,7 @@ docker compose run --rm -p 15500:15500 promptfoo view
 
 ---
 
-## 6. The Feedback Loop & Cleanup (15–20 min)
+## 6. The Feedback Loop & Cleanup
 
 **Goal:** Wire evaluations into a repeatable local dev workflow and understand the path to CI/CD integration.
 
