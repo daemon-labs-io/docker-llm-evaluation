@@ -27,7 +27,7 @@ code ./docker-llm-evaluation
 
 > [!TIP]
 > If you are using Visual Studio Code, we can now do everything from within the code editor.  
-> You can open the terminal pane via Terminal -> New Terminal.
+> You can open the terminal pane via Terminal → New Terminal.
 
 ### In-person workshop prerequisites
 
@@ -269,6 +269,8 @@ Then open [http://localhost:15500](http://localhost:15500) in your browser.
 
 A faithful answer only uses information present in the source documents. Promptfoo can check this automatically using an LLM-as-judge pattern — the same model grades its own output against a rubric.
 
+<!-- TODO: Sections 3, 4, and 5 each provide a full `tests:` block rather than appending to the previous one. Participants may not realise they're replacing earlier tests. Consider either showing the full cumulative file or explicitly stating "replace the tests section with..." -->
+
 ### Add a faithfulness assertion
 
 Update your `promptfooconfig.yaml`:
@@ -297,6 +299,8 @@ tests:
         provider: http://localhost:8888/api/generate
 ```
 
+<!-- TODO: The llm-rubric provider points at the RAG endpoint, meaning tinyllama is judging its own output. Worth calling out explicitly that this is a limitation of running locally — in production you'd use a stronger judge model. -->
+
 ### Run the eval
 
 ```shell
@@ -321,6 +325,8 @@ docker compose run --rm promptfoo eval --no-cache
 > "Did the model answer the question that was actually asked?"
 
 A model can be faithful (not hallucinating) but still answer a different question. Relevancy catches this second failure mode.
+
+<!-- TODO: answer-relevance requires an embedding provider. No configuration is shown for this — participants may hit errors without understanding why. -->
 
 ### Add relevancy assertions
 
@@ -359,13 +365,13 @@ docker compose run --rm -p 15500:15500 promptfoo view
 
 > **Tip:** The interactive report shows each assertion result, raw model output, and numeric scores side by side — this is the artefact you'd share with a stakeholder to justify a model choice.
 
-> **Note:** ImportantLet's take a break.
-
 ---
 
 ## 5. Performance Benchmarking
 
 **Goal:** Run a side-by-side comparison of latency and accuracy between two model architectures — with hard data, not gut feeling.
+
+<!-- TODO: This section assumes a second model is available but is vague about setup. If the model needs pulling/creating like tinyllama did, that step is missing. If it's not available, the whole section falls flat. -->
 
 ### Add a second model provider
 
@@ -436,6 +442,8 @@ docker compose run --rm promptfoo eval --no-cache --output results-baseline.json
 ```
 
 > **Note:** Check this file into git. When you update a prompt or switch models, run the eval again and diff the output — you'll see immediately what regressed and what improved.
+
+<!-- TODO: This section feels light compared to the rest. If the CI discussion is meant to be a facilitated conversation, consider signposting it as such. -->
 
 ### The path to CI (brief discussion)
 
