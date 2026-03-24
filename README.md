@@ -29,7 +29,7 @@ mkdir ./docker-llm-evaluation
 code ./docker-llm-evaluation
 ```
 
-> [!NOTE]
+> [!WARNING]
 > If this command doesn't work, open Visual Studio Code → Cmd+Shift+P → type "Install 'code' command in PATH" → press Enter.
 
 <!--  -->
