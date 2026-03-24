@@ -92,8 +92,6 @@ docker tag registry.labs.dae.mn/python:3.11-slim python:3.11-slim
 docker tag registry.labs.dae.mn/promptfoo:latest ghcr.io/promptfoo/promptfoo:latest
 ```
 
-> This approach works with Docker Desktop, Rancher Desktop, Podman, and other Docker runtimes.
-
 #### Download models
 
 The facilitator will provide the local network address for the model files:
@@ -257,6 +255,7 @@ docker run --rm --network host curlimages/curl \
 **Goal:** Write your first automated assertions against a local model — replacing manual copy-paste testing with a repeatable, scriptable suite.
 
 ### What is Promptfoo?
+
 - Industry-standard open-source LLM evaluation framework
 - Runs assertions (checks) against model outputs automatically
 - Produces a shareable HTML report you can diff over time
@@ -325,6 +324,7 @@ Then open [http://localhost:15500](http://localhost:15500) in your browser.
 **Goal:** Implement a Faithfulness score to automatically detect when your RAG system is making things up.
 
 ### What is Faithfulness?
+
 > "Did the model's answer come from the retrieved context, or did it hallucinate?"
 
 A faithful answer only uses information present in the source documents. Promptfoo can check this automatically using an LLM-as-judge pattern — the same model grades its own output against a rubric.
@@ -363,7 +363,7 @@ tests:
 docker compose run --rm promptfoo eval --no-cache
 ```
 
-> **Note:** A failure on the "parental leave" test is a *success* — you've just automatically detected a hallucination. This is what data-driven quality looks like.
+> **Note:** A failure on the "parental leave" test is a _success_ — you've just automatically detected a hallucination. This is what data-driven quality looks like.
 
 ---
 
@@ -377,6 +377,7 @@ docker compose run --rm promptfoo eval --no-cache
 **Goal:** Implement an Answer Relevancy score to catch responses that don't actually address what was asked.
 
 ### What is Answer Relevancy?
+
 > "Did the model answer the question that was actually asked?"
 
 A model can be faithful (not hallucinating) but still answer a different question. Relevancy catches this second failure mode.
@@ -468,7 +469,7 @@ tests:
       - type: icontains
         value: "RAM"
       - type: latency
-        threshold: 10000   # 10 seconds max
+        threshold: 10000 # 10 seconds max
 ```
 
 ### Run the comparison
@@ -497,6 +498,7 @@ docker compose run --rm promptfoo eval --no-cache --output results-baseline.json
 > **Note:** Check this file into git. When you update a prompt or switch models, run the eval again and diff the output — you'll see immediately what regressed and what improved.
 
 ### The path to CI (brief discussion)
+
 - Add `docker compose run --rm promptfoo eval --ci` to a GitHub Actions workflow
 - Set it to run on every PR that touches a prompt, model config, or document
 - Gate merges on a minimum pass rate threshold
@@ -529,6 +531,7 @@ docker compose down --rmi all
 You've moved from vibes-based AI development to verified, data-driven performance.
 
 **What we built:**
+
 - ✅ Full local AI stack (Ollama + ChromaDB + RAG bridge) running entirely in Docker
 - ✅ Automated test suite with Promptfoo — no local runtimes required
 - ✅ Faithfulness scoring to detect RAG hallucinations automatically
@@ -538,10 +541,10 @@ You've moved from vibes-based AI development to verified, data-driven performanc
 
 **Where to go next:**
 
-| Topic | Tool / Approach |
-|---|---|
-| CI/CD integration | `promptfoo eval --ci` in GitHub Actions |
-| Custom judge prompts | Promptfoo `llm-rubric` with your own criteria |
-| Dataset-scale testing | Load test cases from CSV / JSONL |
-| Production monitoring | LangSmith, Langfuse, or Helicone |
-| Regression dashboards | Promptfoo `--output` + version control |
+| Topic                 | Tool / Approach                               |
+| --------------------- | --------------------------------------------- |
+| CI/CD integration     | `promptfoo eval --ci` in GitHub Actions       |
+| Custom judge prompts  | Promptfoo `llm-rubric` with your own criteria |
+| Dataset-scale testing | Load test cases from CSV / JSONL              |
+| Production monitoring | LangSmith, Langfuse, or Helicone              |
+| Regression dashboards | Promptfoo `--output` + version control        |
