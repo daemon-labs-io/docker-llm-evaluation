@@ -192,7 +192,7 @@ docker run --rm --network host curlimages/curl \
 
 ## 2. Your First Test Suite with Promptfoo
 
-**Goal:** Write your first automated assertions against a local model — replacing manual copy-paste testing with a repeatable, scriptable suite.
+**Goal:** Write your first automated assertions against a local model — replacing manual copypaste testing with a repeatable, scriptable suite.
 
 ### What is Promptfoo?
 

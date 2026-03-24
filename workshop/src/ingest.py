@@ -11,11 +11,9 @@ def load_documents():
     for file_path in config.DATA_DIR.glob("*.md"):
         with open(file_path, "r", encoding="utf-8") as f:
             content = f.read()
-            documents.append({
-                "id": file_path.stem,
-                "source": file_path.name,
-                "content": content
-            })
+            documents.append(
+                {"id": file_path.stem, "source": file_path.name, "content": content}
+            )
     return documents
 
 
@@ -23,18 +21,16 @@ def chunk_documents(documents):
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=config.CHUNK_SIZE,
         chunk_overlap=config.CHUNK_OVERLAP,
-        separators=["\n\n", "\n", " ", ""]
+        separators=["\n\n", "\n", " ", ""],
     )
 
     chunks = []
     for doc in documents:
         splits = splitter.split_text(doc["content"])
         for i, split in enumerate(splits):
-            chunks.append({
-                "id": f"{doc['id']}-{i}",
-                "source": doc["source"],
-                "content": split
-            })
+            chunks.append(
+                {"id": f"{doc['id']}-{i}", "source": doc["source"], "content": split}
+            )
     return chunks
 
 
