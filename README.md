@@ -40,11 +40,8 @@ code ./docker-llm-evaluation
 
 ### In-person workshop prerequisites
 
-> [!CAUTION]  
-> **This only applies when attending a workshop in person.**
-
-<details>
-<summary>⚠️ If you are in an in-person workshop, expand this section.</summary>
+> [!IMPORTANT]  
+> **Not at an in-person workshop? [Skip this section]().**
 
 #### Pull Docker images from local mirror
 
@@ -124,8 +121,6 @@ docker run --rm -v $(pwd)/data/sample-docs:/data/sample-docs curlimages/curl -o 
 ```shell
 docker run --rm -v $(pwd)/data/sample-docs:/data/sample-docs curlimages/curl -o /data/sample-docs/03-faq.md https://files.labs.dae.mn/03-faq.md
 ```
-
-</details>
 
 ---
 
