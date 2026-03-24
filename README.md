@@ -109,12 +109,6 @@ cd ./workshop
 
 ### Install dependencies and start services
 
-Install Python dependencies:
-
-```shell
-docker compose run --rm python pip install -r src/requirements.txt
-```
-
 Start the Docker services:
 
 ```shell
@@ -143,35 +137,43 @@ docker compose exec ollama ollama create tinyllama -f /root/workshop/Modelfile.t
 docker compose exec ollama ollama create nomic-embed-text -f /root/workshop/Modelfile.nomic-embed-text
 ```
 
+Install Python dependencies:
+
+```shell
+docker compose run --rm python pip install -r src/requirements.txt
+```
+
 Ingest documents and generate embeddings:
 
 ```shell
 docker compose run --rm python python src/ingest.py
 ```
 
-You should see:
-
-```text
-Loading documents...
-Loaded 3 documents
-Chunking documents...
-Created X chunks
-```
+> [!NOTE]  
+> You should see:
+>
+> ```text
+> Loading documents...
+> Loaded 3 documents
+> Chunking documents...
+> Created X chunks
+> ```
 
 ```shell
 docker compose run --rm python python src/embed.py
 ```
 
-You should see:
-
-```text
-Loading documents...
-Chunking documents...
-Created X chunks
-Generating embeddings...
-Stored X embeddings in ChromaDB
-Done!
-```
+> [!NOTE]  
+> You should see:
+>
+> ```text
+> Loading documents...
+> Chunking documents...
+> Created X chunks
+> Generating embeddings...
+> Stored X embeddings in ChromaDB
+> Done!
+> ```
 
 ### Verify everything is working
 
@@ -182,7 +184,7 @@ docker run --rm --network host curlimages/curl \
   -d '{"model": "tinyllama:latest", "prompt": "What are the hardware requirements?", "stream": false}'
 ```
 
-> [!TIP]  
+> [!NOTE]  
 > You should get a JSON response with a `"response"` field and a `Sources:` citation.  
 > If not, check `docker compose logs rag-bridge`.
 
