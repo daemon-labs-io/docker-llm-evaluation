@@ -13,18 +13,6 @@ services:
       - .:/root/workshop
       - ollama_data:/root/.ollama
 
-  open-webui:
-    image: ghcr.io/open-webui/open-webui:main
-    depends_on:
-      ollama:
-        condition: service_healthy
-    ports:
-      - 8080:8080
-    environment:
-      OLLAMA_BASE_URL: http://rag-bridge:8888
-    volumes:
-      - open_webui_data:/app/backend/data
-
   chromadb:
     image: chromadb/chroma:latest
     ports:
@@ -59,6 +47,5 @@ services:
 
 volumes:
   ollama_data:
-  open_webui_data:
   chroma_data:
   python_packages:
