@@ -1,0 +1,51 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    healthcheck:
+      test: ["CMD-SHELL", "/usr/bin/ollama list > /dev/null 2>&1 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    ports:
+      - 11434:11434
+    volumes:
+      - .:/root/workshop
+      - ollama_data:/root/.ollama
+
+  chromadb:
+    image: chromadb/chroma:latest
+    ports:
+      - 8000:8000
+    volumes:
+      - chroma_data:/chroma/chroma
+    environment:
+      IS_PERSISTENT: true
+      ANONYMIZED_TELEMETRY: false
+
+  rag-bridge:
+    image: python:3.11-slim
+    ports:
+      - 8888:8888
+    depends_on:
+      - ollama
+      - chromadb
+    volumes:
+      - .:/app
+      - python_packages:/usr/local/lib/python3.11/site-packages
+    working_dir: /app
+    command: python ./src/rag-bridge.py
+
+  python:
+    image: python:3.11-slim
+    profiles:
+      - python
+    volumes:
+      - .:/app
+      - python_packages:/usr/local/lib/python3.11/site-packages
+    working_dir: /app
+
+volumes:
+  ollama_data:
+  chroma_data:
+  python_packages:
