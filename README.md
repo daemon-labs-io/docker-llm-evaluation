@@ -267,7 +267,7 @@ docker compose run --rm promptfoo view
 
 Then open [http://localhost:15500](http://localhost:15500) in your browser.
 
-> [!NOTE] 
+> [!NOTE]
 > The report shows each test case, the raw model output, and a pass/fail per assertion — this is the foundation everything else builds on.
 
 ---
@@ -320,7 +320,7 @@ docker compose run --rm promptfoo eval --no-cache
 ```
 
 > [!NOTE]
-> A failure on the "parental leave" test is a _success_ — you've just automatically detected a hallucination. 
+> A failure on the "parental leave" test is a _success_ — you've just automatically detected a hallucination.
 > This is what data-driven quality looks like.
 
 ---
@@ -396,8 +396,8 @@ docker compose run --rm promptfoo eval --no-cache
 docker compose run --rm promptfoo view
 ```
 
-> [!TIP] 
-> The interactive report shows each assertion result, raw model output, and numeric scores side by side — 
+> [!TIP]
+> The interactive report shows each assertion result, raw model output, and numeric scores side by side —
 > this is the artefact you'd share with a stakeholder to justify a model choice.
 
 ---
@@ -471,9 +471,9 @@ docker compose run --rm promptfoo view
 ```
 
 > [!TIP]
-> Use the **comparison view** in the report to see each provider's pass rate, average latency, and output length side by side. 
-> Notice how the concise prompt is faster but may miss assertions, while the detailed prompt is slower but more thorough. 
-> This is the data you need to justify a prompt strategy to a stakeholder — not "it felt better" but "the detailed prompt 
+> Use the **comparison view** in the report to see each provider's pass rate, average latency, and output length side by side.
+> Notice how the concise prompt is faster but may miss assertions, while the detailed prompt is slower but more thorough.
+> This is the data you need to justify a prompt strategy to a stakeholder — not "it felt better" but "the detailed prompt
 > has 20% higher pass rate at the cost of 2s extra latency."
 
 ---
@@ -490,8 +490,8 @@ Export your current results so future runs can be compared against them:
 docker compose run --rm promptfoo eval --no-cache --output /app/results-baseline.json
 ```
 
-> [!NOTE] 
-The output file is written to the `workshop/` directory on your host via the volume mount. 
+> [!NOTE]
+> The output file is written to the `workshop/` directory on your host via the volume mount.
 > Check this file into git — when you update a prompt or switch models, run the eval again and diff the output to see what regressed and what improved.
 
 ### The path to CI
